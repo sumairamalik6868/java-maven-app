@@ -2,13 +2,15 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven'
+    }
+
     stages {
         stage('Build') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'Dockerhub-Credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
-                    echo "Docker Hub username: ${DOCKER_USER}"
-                    echo "Docker Hub password: ${DOCKER_PASS}"
-                }
+                echo "Building the application..."
+                sh 'mvn package'
             }
         }
 
