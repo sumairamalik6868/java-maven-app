@@ -3,6 +3,11 @@ pipeline {
 
     stages {
         stage('Build') {
+            when {
+                expression {
+                    env.BUILD_NUMBER.toInteger() % 2 == 0
+                }
+            }
             steps {
                 echo 'building the application...'
             }
@@ -20,4 +25,16 @@ pipeline {
             }
         }
     }
-}
+
+    post {
+        always {
+            echo 'Pipeline finished'
+        }
+        success {
+            echo 'Pipeline succeeded'
+        }
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+} code mn yh sab hona chahiye ?
