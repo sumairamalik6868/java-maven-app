@@ -1,3 +1,4 @@
+def gv
 
 pipeline {
     agent any
@@ -8,33 +9,41 @@ pipeline {
         booleanParam(name: 'EXEC_TESTS', defaultValue: true, description: 'Do you want to run tests?')
     }
 
-    tools {
-        maven 'maven-3'
-    }
-
     stages {
-        stage('Build') {
+        stage('init') {
             steps {
-                echo "Building the application..."
-                sh 'mvn package'
+                script {
+                    gv = load "script.groovy"
+                }
             }
         }
 
-        stage('Test') {
+        stage('build') {
+            steps {
+                script {
+                    gv.buildApp()
+                }
+            }
+        }
+
+        stage('test') {
             when {
                 expression {
                     params.EXEC_TESTS
                 }
             }
             steps {
-                echo 'testing the application...'
+                script {
+                    gv.testApp()
+                }
             }
         }
 
-        stage('Deploy') {
+        stage('deploy') {
             steps {
-                echo "Deploying version ${params.VERSION}"
-                echo "Target: ${params.ENVIRONMENT}"
+                script {
+                    gv.deployApp()
+                }
             }
         }
     }
