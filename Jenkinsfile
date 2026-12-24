@@ -1,13 +1,9 @@
+
 pipeline {
     agent any
 
     stages {
         stage('Build') {
-            when {
-                expression {
-                    env.BUILD_NUMBER.toInteger() % 2 == 0
-                }
-            }
             steps {
                 echo 'building the application...'
             }
@@ -37,4 +33,4 @@ pipeline {
             echo 'Pipeline failed'
         }
     }
-} code mn yh sab hona chahiye ?
+}
