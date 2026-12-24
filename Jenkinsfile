@@ -2,10 +2,9 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven'
-    }
-
+tools {
+    maven 'maven-3'
+}
     stages {
         stage('Build') {
             steps {
