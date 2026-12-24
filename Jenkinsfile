@@ -1,14 +1,17 @@
 
 pipeline {
     agent any
-environment {
-    NEW_VERSION = '1.3.0'
-}
-  stage('Build') {
-    steps {
-        echo "version: ${NEW_VERSION}"
+
+    environment {
+        NEW_VERSION = '1.3.0'
     }
-}
+
+    stages {
+        stage('Build') {
+            steps {
+                echo "version: ${NEW_VERSION}"
+            }
+        }
 
         stage('Test') {
             steps {
