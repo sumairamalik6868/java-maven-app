@@ -7,6 +7,7 @@ pipeline {
             env.BUILD_NUMBER.toInteger() % 2 == 0
         }
     }
+    }
     steps {
         echo 'building the application...'
     }
